@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<title>Prueba en línea</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10172b);--ink:light-dark(#14213d,#eef2ff);--sub:light-dark(#4a5673,#b3bedb);--lin:light-dark(#c9d5f2,#33406a);--grid:light-dark(#dfe8fb,#1b2542);--azul:light-dark(#1f45b8,#8fb0ff);--sobre:light-dark(#fff,#10172b);--suave:light-dark(#edf2ff,#1b2542);--rojo:light-dark(#c81e3a,#ff8a9b);--rosa:light-dark(#fdebee,#3b1c2b);--marca:light-dark(#ffe26b,#6b5a12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(34px,5.5vw,52px);line-height:1.05;font-weight:800;text-wrap:balance}h2{font-size:24px;line-height:1.2;font-weight:800}h3{font-size:18px}
+button,input,textarea,select{font:inherit;color:inherit}
+button{min-height:46px;padding:9px 18px;border:2px solid var(--azul);border-radius:8px;background:var(--bg);color:var(--azul);font-weight:600;cursor:pointer}
+button.ok{background:var(--azul);color:var(--sobre)}button:disabled{opacity:.4;cursor:default}
+input,textarea,select{border:2px solid var(--lin);border-radius:8px;background:var(--bg);padding:10px 12px;width:100%}
+:focus-visible{outline:3px solid var(--rojo);outline-offset:2px}
+.w{max-width:1080px;margin:auto;padding:0 16px}.sub{color:var(--sub)}.fila{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.hoja{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+svg{display:block;width:100%;height:auto;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 .15em}.fr>span:first-child{border-bottom:1.5px solid;padding:0 .25em}.fr>span:last-child{padding:0 .25em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+#prueba{min-height:100vh;padding-bottom:40px;position:relative}
+#prueba header{position:sticky;top:0;z-index:3;background:var(--azul);color:var(--sobre)}
+#prueba header .w{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:10px}
+#reloj{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}
+#nums{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}
+#nums button{width:40px;min-height:40px;padding:0;border-color:var(--lin);color:var(--ink)}
+#nums .r{background:var(--suave);border-color:var(--azul)}#nums [aria-current]{background:var(--azul);color:var(--sobre);border-color:var(--azul)}
+#preg{position:relative;overflow:hidden;background:var(--bg);border:2px solid var(--lin);border-left:6px double var(--rojo);border-radius:10px;padding:clamp(16px,3vw,28px);display:grid;gap:18px;max-width:780px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#preg textarea{user-select:text;-webkit-user-select:text;min-height:170px;position:relative;z-index:2}
+#preg .enun{font-size:18px}#preg>.fig{max-width:460px;width:100%}
+#marca{position:absolute;inset:0;pointer-events:none;display:flex;flex-wrap:wrap;gap:46px 40px;align-content:flex-start;transform:rotate(-18deg) scale(1.3);opacity:.09;font-weight:800;z-index:1}
+.op{display:flex;gap:12px;align-items:center;border:2px solid var(--lin);border-radius:8px;padding:10px 14px;min-height:50px;cursor:pointer}
+.op:has(:checked){border-color:var(--azul);background:var(--suave)}.op input{width:20px;height:20px;flex:none;accent-color:var(--azul)}
+.fig{display:block;background:#fff;border-radius:6px;padding:8px;height:auto;pointer-events:none}.op .fig{width:min(280px,100%)}.op span{min-width:0}.pot{white-space:nowrap}.sis{font-size:20px;line-height:2}.seg{text-decoration:overline}.vec{position:relative;font-style:italic}.vec::after{content:'→';position:absolute;left:50%;transform:translateX(-50%);top:-.85em;font:12px system-ui}.num{max-width:110px;display:inline-block;margin:0 8px}#preg .num{user-select:text;-webkit-user-select:text}#preg button,#preg select,#preg input{position:relative;z-index:2}
+.vf{display:grid;grid-template-columns:repeat(2,84px);gap:8px}.vf legend{padding:0 0 8px}.pa{display:grid;grid-template-columns:110px minmax(0,220px);gap:12px;align-items:center;font-size:20px}.pa select{font-size:16px}
+.od{margin:0;padding:0;list-style:none;display:grid;gap:10px;counter-reset:p}.od li{display:grid;grid-template-columns:minmax(0,1fr) 46px 46px;gap:8px;align-items:center;border:2px solid var(--lin);border-radius:8px;padding:10px 12px;counter-increment:p}.od span::before{content:counter(p) '. ';font-weight:800}.od button{padding:0}
+.bol{display:flex;flex-wrap:wrap;gap:12px}.bol button{width:62px;height:62px;border-radius:50%;padding:0;font-size:22px;background:#fff;color:#14213d;border-color:#7a86a3}.bol .gris{background:#9aa1ad}.bol [aria-pressed=true]{outline:5px solid var(--rojo);outline-offset:3px}
+#pl{max-width:560px;cursor:crosshair;touch-action:manipulation;position:relative;z-index:2}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:10px}
+#aviso{position:fixed;left:50%;transform:translateX(-50%);top:70px;z-index:9;width:min(560px,calc(100% - 32px));background:var(--rojo);color:var(--sobre);font-weight:600;padding:12px 18px;border-radius:8px}
+dialog{border:0;border-radius:12px;background:var(--bg);color:var(--ink);max-width:440px;padding:24px}dialog::backdrop{background:#0009}dialog p{margin:10px 0 18px}
+.dt{border-collapse:collapse;width:100%}.dt td,.dt th{border:2px solid var(--lin);padding:8px;text-align:center}
+
+.centro{min-height:100vh;padding:clamp(24px,5vw,56px) 16px}.centro>div{max-width:560px;margin:auto;display:grid;gap:18px}
+.caja{background:var(--bg);border:2px solid var(--lin);border-radius:10px;padding:20px;display:grid;gap:14px}.caja label{font-weight:600}
+.error{color:var(--rojo);font-weight:600}.gran{font-size:34px;font-weight:800;letter-spacing:.06em}
+.caja ul{margin:0;padding-left:20px;display:grid;gap:6px}
+#prueba header .w>div{display:grid;line-height:1.25}#prueba header small{font-size:14px}.der{text-align:right}
+.poco{background:#c81e3a!important;color:#fff!important}
+.opc button[aria-pressed=true]{background:var(--azul);color:var(--sobre)}.opc{display:flex;flex-wrap:wrap;gap:10px}.opc button{min-width:58px;border-color:var(--lin);color:var(--ink)}
+#preg>.fig{max-width:500px}.enun table{margin-top:14px}
+</style>
+</head>
+<body>
+<script>
+// ▼▼▼ LO ÚNICO QUE DEBES CAMBIAR: pega entre las comillas la dirección de tu servidor (termina en /exec) ▼▼▼
+const API_URL = "https://script.google.com/macros/s/AKfycbzfBHkCmp4MgzpslWIdci_jxpWJTSx9s_PkDmeX444w0UExqgsRNGup6puVNdAec2ri/exec";
+// Nombre del estudiante de fondo, para desalentar las fotos a la pantalla. Para quitarlo cambia true por false.
+const NOMBRE_DE_FONDO = true;
+// ▲▲▲ ─────────────────────────────────────────────────────────────────────────────────────────────── ▲▲▲
+</script>
+
+<main id="entrada" class="hoja centro"><div>
+<h1>Prueba en línea</h1>
+<div id="sigue" class="caja" hidden><h2>Tienes una prueba en curso</h2><p id="sigueT"></p><div class="fila"><button class="ok" id="continuar">Continuar mi prueba</button><button id="otro">Soy otra persona</button></div></div>
+<form id="f" class="caja" novalidate>
+<p>No necesitas cuenta ni correo.</p>
+<div><label for="cod">Código de la prueba</label><input id="cod" maxlength="20" autocomplete="off" autocapitalize="characters" placeholder="Te lo da tu profesor"></div>
+<div><label for="nom">Nombre y apellido</label><input id="nom" maxlength="60" autocomplete="off" autocapitalize="words"></div>
+<div><label for="cur">Curso</label><input id="cur" maxlength="20" autocomplete="off" placeholder="Por ejemplo, 1° A"></div>
+<div id="cajaR" hidden><label for="rei">Código de reingreso</label><input id="rei" maxlength="4" inputmode="numeric" autocomplete="off" placeholder="4 números"><p class="sub">Aparecía arriba en tu prueba. Si no lo recuerdas, tu profesor puede verlo.</p></div>
+<p class="error" id="err" role="alert" hidden></p>
+<button class="ok" id="seguir">Continuar</button>
+</form></div></main>
+
+<main id="confirma" class="hoja centro" hidden><div>
+<h1 id="cPrueba"></h1>
+<div class="caja"><p><strong id="cNom"></strong></p><p id="cInfo"></p>
+<ul><li>El tiempo corre desde que presionas «Comenzar» y no se detiene, aunque cierres la página o se corte internet.</li><li>Tus respuestas se guardan solas.</li><li>Quédate en esta página: cada salida y su duración quedan registradas, también si cierras o bloqueas el equipo.</li><li>Las preguntas y alternativas aparecen en distinto orden para cada persona. Tu nombre se ve de fondo.</li><li>No se puede copiar las preguntas ni pegar texto.</li></ul>
+<p class="error" id="err2" role="alert" hidden></p>
+<div class="fila"><button class="ok" id="comenzar">Comenzar</button><button id="volver">Corregir mis datos</button></div></div></div></main>
+
+<main id="prueba" class="hoja" hidden>
+<header id="cab"><div class="w"><div><strong id="quien"></strong><small id="reing"></small></div><div class="der"><span id="reloj" role="timer"></span><small id="guarda"></small></div></div></header>
+<div class="w"><nav id="nums" aria-label="Preguntas"></nav><section id="preg"></section>
+<div class="fila" style="margin-top:16px"><button id="ant">Anterior</button><button id="sig" class="ok">Siguiente</button><button id="fin">Entregar</button></div></div>
+<dialog id="dlg"><h2>¿Entregar la prueba?</h2><p id="dlgt"></p><div class="fila"><button class="ok" id="si">Sí, entregar</button><button id="no">Seguir respondiendo</button></div></dialog>
+</main>
+
+<main id="final" class="hoja centro" hidden><div><h1 id="fT"></h1><div class="caja" id="fC"></div></div></main>
+<div id="aviso" role="status" hidden></div>
+<noscript><p style="padding:20px">Esta prueba necesita JavaScript activado en el navegador.</p></noscript>
+
+<script>
+{
+const $=i=>document.getElementById(i),CL='prueba-en-curso-v1',ESP=ms=>new Promise(r=>setTimeout(r,ms));
+let S=null,av,enviando=false,ultimo=0,sinRed=false;
+
+// ───── Comunicación con el servidor: reintenta sola, con esperas distintas en cada equipo ─────
+async function pedir(datos,veces=6,alFallar){
+ for(let i=0;;i++){
+  try{
+   const c=new AbortController(),t=setTimeout(()=>c.abort(),45000);
+   const x=await fetch(API_URL,{method:'POST',body:JSON.stringify(datos),redirect:'follow',signal:c.signal});clearTimeout(t);
+   const r=JSON.parse(await x.text());
+   if(!r.reintentar){sinRed=false;return r}
+   throw new Error(r.mensaje);
+  }catch(e){
+   sinRed=true;if(alFallar)alFallar(i);
+   if(i+1>=veces)return{ok:false,codigo:'RED',mensaje:'No se pudo conectar. Revisa tu internet e intenta de nuevo.'};
+   await ESP(Math.min(20000,1000*2**i)*(.6+Math.random()*.8));
+  }
+ }
+}
+
+// ───── Texto de las preguntas: fracciones {a/b}, potencias ^, figuras [[x]], **negrita** y tablas |a|b| ─────
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const fr=(a,b)=>`<span class="fr" role="img" aria-label="${a} partido en ${b}"><span>${a}</span><span>${b}</span></span>`;
+const fig=n=>{const f=S.p.figuras[n];return f&&/^(data:image\/|https:)/.test(f.d)?`<img class="fig" src="${esc(f.d)}" alt="${esc(f.a)}">`:''};
+function mk(t){
+ return esc(t).replace(/(?:^\|.*\|[ \t]*(?:\r?\n|$))+/gm,m=>'<table class="dt">'+m.trim().split(/\r?\n/).map((l,i)=>'<tr>'+l.trim().slice(1,-1).split('|').map(c=>i?`<td>${c}</td>`:`<th>${c}</th>`).join('')+'</tr>').join('')+'</table>')
+ .replace(/\[\[([^\]]+)\]\]/g,(_,n)=>fig(n))
+ .replace(/\(\{([^{}\/]+)\/([^{}]+)\}\)\^\(([^)]*)\)/g,(_,a,b,n)=>`<span class="pot">(${fr(a,b)})<sup>${n}</sup></span>`)
+ .replace(/\{([^{}\/]+)\/([^{}]+)\}/g,(_,a,b)=>fr(a,b))
+ .replace(/\^\(([^)]*)\)/g,'<sup>$1</sup>').replace(/\^(\w)/g,'<sup>$1</sup>')
+ .replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\bvec\((\w+)\)/g,'<span class="vec">$1</span>').replace(/\bseg\((\w+)\)/g,'<span class="seg">$1</span>')
+ .replace(/\r?\n/g,'<br>');
+}
+
+// ───── Utilidades ─────
+const mm=s=>{s=Math.max(0,Math.ceil(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s%60).padStart(2,'0')};
+const dur=s=>s<60?Math.round(s)+' s':Math.floor(s/60)+' min '+Math.round(s%60)+' s';
+const mezcla=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const local=()=>{try{S?localStorage.setItem(CL,JSON.stringify(S)):localStorage.removeItem(CL)}catch(e){}};
+const ver=id=>{for(const m of['entrada','confirma','prueba','final'])$(m).hidden=m!==id;scrollTo(0,0)};
+const aviso=t=>{$('aviso').textContent=t;$('aviso').hidden=false;clearTimeout(av);av=setTimeout(()=>$('aviso').hidden=true,5500)};
+const servidor=()=>Date.now()+S.dif,queda=()=>(S.p.termina-servidor())/1000,seg=()=>Math.max(0,Math.round((servidor()-S.ini)/1000));
+const anota=t=>{S.d.log.push([seg(),t]);S.d.rev++};
+const activa=()=>S&&S.fase==='prueba',L=x=>x!=null&&String(x).trim()!=='';
+const actual=()=>S.p.preguntas[S.ord[S.d.n-1]];
+function hecha(p){const r=S.d.r[p.num];if(r==null)return false;
+ if(p.tipo==='ERROR')return r.p!=null&&L(r.t);if(p.tipo==='SELECCION')return r.length>0;if(p.tipo==='ORDENAR')return r.length===p.opciones.length;
+ if(Array.isArray(r))return r.length===(p.tipo==='PLANO'?2:p.opciones.length)&&Array.from(r).every(L);return L(r)}
+const NOMBRE={ALTERNATIVAS:'Alternativas',COMPLETACION:'Completación',COORDENADAS:'Completación doble',VERDADERO_FALSO:'Verdadero o falso',PLANO:'Marca en el plano',PAREADOS:'Términos pareados',ORDENAR:'Ordena los pasos',SELECCION:'Selección múltiple',ERROR:'Encuentra el error',DESARROLLO:'Desarrollo'};
+
+// ───── Entrada sin cuenta ─────
+let entra={};
+const falla=(id,t)=>{$(id).textContent=t||'';$(id).hidden=!t};
+$('f').onsubmit=async e=>{
+ e.preventDefault();entra={codigo:$('cod').value.trim(),nombre:$('nom').value.trim().replace(/\s+/g,' '),curso:$('cur').value.trim(),reingreso:$('rei').value.trim(),llave:entra.llave||Math.random().toString(36).slice(2)+Date.now().toString(36)};
+ if(!API_URL)return falla('err','Falta conectar el servidor: pega su dirección en API_URL, dentro de index.html.');
+ if(!entra.codigo)return falla('err','Escribe el código de la prueba.');
+ if(entra.nombre.split(' ').length<2)return falla('err','Escribe tu nombre y tu apellido.');
+ if(!entra.curso)return falla('err','Escribe tu curso.');
+ falla('err');$('seguir').disabled=true;$('seguir').textContent='Conectando…';
+ if(entra.reingreso)await empezar('err');
+ else{const r=await pedir({accion:'abrir',codigo:entra.codigo},4);
+  if(r.ok){$('cPrueba').textContent=r.prueba;$('cNom').textContent=entra.nombre+' · '+entra.curso;$('cInfo').textContent=`${r.cantidad} preguntas y ${r.minutos} minutos.`;falla('err2');ver('confirma')}
+  else falla('err',r.mensaje);}
+ $('seguir').disabled=false;$('seguir').textContent='Continuar';
+};
+$('volver').onclick=()=>ver('entrada');
+$('comenzar').onclick=async()=>{$('comenzar').disabled=true;$('comenzar').textContent='Preparando tu prueba…';await empezar('err2');$('comenzar').disabled=false;$('comenzar').textContent='Comenzar'};
+async function empezar(donde){
+ const r=await pedir({accion:'comenzar',...entra},6,()=>falla(donde,'Conectando… no cierres la página.'));
+ if(r.codigo==='REINGRESO'){$('cajaR').hidden=false;ver('entrada');falla('err',r.mensaje);$('rei').focus();return}
+ if(!r.ok)return falla(donde,r.mensaje);
+ falla(donde);
+ const d=r.datos;delete d.llave;
+ S={fase:'prueba',dif:r.ahora-Date.now(),ini:r.termina-r.minutos*60000,p:r,d,ord:mezcla(r.preguntas.map((_,i)=>i)),ops:{},vis:Date.now(),oculto:0,guardada:d.rev};
+ for(const p of r.preguntas)if(p.tipo==='ALTERNATIVAS')S.ops[p.num]=mezcla(p.opciones.map((_,i)=>i));
+ S.d.n=Math.min(Math.max(1,d.n||1),r.preguntas.length);
+ if(d.rev>0)anota('Volvió a entrar con su código.');
+ $('f').reset();$('cajaR').hidden=true;local();mostrar();
+}
+$('continuar').onclick=()=>{const d=S.oculto||S.vis;S.oculto=0;S.vis=Date.now();mostrar();if(Date.now()-d>2500)volvio(d,'Cerró o recargó la página')};
+$('otro').onclick=()=>{S=null;local();$('sigue').hidden=true;$('f').hidden=false};
+
+// ───── Prueba ─────
+function mostrar(){document.title=S.p.prueba;$('quien').textContent=S.p.nombre;$('reing').textContent='Reingreso: '+S.p.reingreso;ver('prueba');pinta();tic()}
+function nums(){$('nums').innerHTML=S.ord.map((k,i)=>{const h=hecha(S.p.preguntas[k]);return`<button data-i="${i}" class="${h?'r':''}" ${i===S.d.n-1?'aria-current="true"':''} aria-label="Pregunta ${i+1}${h?', respondida':''}">${i+1}</button>`}).join('')}
+function campos(p,v){return p.tipo==='PLANO'?['x =','y =']:p.opciones}
+function pinta(){
+ const p=actual(),v=S.d.r[p.num],o=p.opciones,T=p.tipo,val=i=>esc((v||[])[i]??'');nums();
+ const area=(t,l)=>`<div><label for="txt"><strong>${l}</strong></label><textarea id="txt" maxlength="3000" autocomplete="off" autocorrect="off" spellcheck="false">${esc(t||'')}</textarea><p class="sub">No se puede pegar texto.</p></div>`;
+ const radio=(n,val,ch,a,b,di='')=>`<label class="op"><input type="radio" name="${n}" value="${val}" ${di} ${ch?'checked':''}><strong>${a}</strong>${b==null?'':`<span>${b}</span>`}</label>`;
+ const cajas=()=>`<div class="fila">${campos(p).map((l,i)=>`<label>${mk(l)}<input class="num" id="n${i}" data-i="${i}" autocomplete="off" maxlength="12" value="${val(i)}"></label>`).join('')}</div>`;
+ const cuerpo={
+  ALTERNATIVAS:()=>`<fieldset aria-labelledby="enun">${S.ops[p.num].map((k,i)=>radio('op',k,v===k,'ABCDEFGH'[i],mk(o[k]))).join('')}</fieldset>`,
+  COMPLETACION:()=>`<p><label for="num"><strong>Respuesta:</strong> ${mk(o[0]||'')}</label><input class="num" id="num" autocomplete="off" maxlength="30" value="${esc(v||'')}">${mk(o[1]||'')}</p>`,
+  COORDENADAS:cajas,PLANO:()=>plano(p,v)+cajas()+'<p class="sub">Toca el plano o escribe las coordenadas.</p>',
+  VERDADERO_FALSO:()=>o.map((l,i)=>`<fieldset class="vf"><legend>${mk(l)}</legend>${['V','F'].map(x=>radio('vf'+i,x,(v||[])[i]===x,x,null,`data-i="${i}"`)).join('')}</fieldset>`).join(''),
+  PAREADOS:()=>o.map((l,i)=>`<label class="pa"><span>${mk(l)}</span><select id="s${i}" data-i="${i}" aria-label="Pareja del término ${i+1}"><option value="">Elige</option>${p.valores.map(x=>`<option ${(v||[])[i]===x?'selected':''}>${esc(x)}</option>`).join('')}</select></label>`).join(''),
+  ORDENAR:()=>`<ol class="od">${(v||o.map((_,i)=>i)).map((k,i)=>`<li><span>${mk(o[k])}</span><button data-m="${i}" data-d="-1" ${i?'':'disabled'} aria-label="Subir">↑</button><button data-m="${i}" data-d="1" ${i<o.length-1?'':'disabled'} aria-label="Bajar">↓</button></li>`).join('')}</ol>`,
+  SELECCION:()=>`<div class="opc">${o.map((x,i)=>`<button data-b="${i}" aria-pressed="${(v||[]).includes(i)}">${mk(x)}</button>`).join('')}</div>`,
+  ERROR:()=>`<fieldset aria-labelledby="enun">${o.map((x,i)=>radio('er',i,v&&v.p===i,'Paso '+(i+1),'= '+mk(x))).join('')}</fieldset>`+area(v&&v.t,'Explica y corrige'),
+  DESARROLLO:()=>area(v,'Tu respuesta')}[T];
+ $('preg').innerHTML=`${NOMBRE_DE_FONDO?`<div id="marca" aria-hidden="true">${`<span>${esc(S.p.nombre)}</span>`.repeat(80)}</div>`:''}<p class="sub">Pregunta ${S.d.n} de ${S.ord.length} · ${NOMBRE[T]||''}</p><div class="enun" id="enun">${mk(p.enunciado)}</div>${p.figura?fig(p.figura):''}${p.pregunta?`<div class="enun">${mk(p.pregunta)}</div>`:''}${cuerpo?cuerpo():''}`;
+ $('ant').disabled=S.d.n===1;$('sig').disabled=S.d.n===S.ord.length;
+}
+function plano(p,v){
+ const [x0,x1,y0,y1]=p.opciones[0].split(';').map(Number),u=26,X=x=>30+(x-x0)*u,Y=y=>16+(y1-y)*u,W=X(x1)+20,H=Y(y0)+28,q=(v||[]).map(t=>Number(String(t).replace(',','.')));let g='',t='';
+ for(let i=x0;i<=x1;i++){g+=`<path d="M${X(i)} ${Y(y0)}V${Y(y1)}"/>`;t+=`<text x="${X(i)}" y="${Y(y0)+19}">${i}</text>`}
+ for(let i=y0;i<=y1;i++){g+=`<path d="M${X(x0)} ${Y(i)}H${X(x1)}"/>`;if(i!==y0||y0!==0)t+=`<text x="14" y="${Y(i)+5}">${i}</text>`}
+ const ex=Math.min(Math.max(0,x0),x1),ey=Math.min(Math.max(0,y0),y1);
+ const pts=p.opciones.slice(1).map(l=>{const[n,a,b]=l.split(';');return`<circle cx="${X(+a)}" cy="${Y(+b)}" r="5" fill="var(--ink)"/><text x="${X(+a)+10}" y="${Y(+b)-8}" font-size="16" font-weight="800">${esc(n)}</text>`}).join('');
+ const hay=q.length===2&&L(v[0])&&L(v[1])&&q[0]>=x0&&q[0]<=x1&&q[1]>=y0&&q[1]<=y1;
+ return`<svg id="pl" viewBox="0 0 ${W} ${H}" data-w="${W}" role="img" aria-label="Plano cartesiano"><g stroke="var(--lin)">${g}</g><path d="M${X(ex)} ${Y(y1)-8}V${Y(y0)}M${X(x0)} ${Y(ey)}H${X(x1)+12}" fill="none" stroke="var(--ink)" stroke-width="2"/><g font-size="13" text-anchor="middle" fill="var(--ink)">${t}${pts}</g>${hay?`<circle cx="${X(q[0])}" cy="${Y(q[1])}" r="8" fill="var(--rojo)"/>`:''}</svg>`}
+const pon=v=>{S.d.r[actual().num]=v;S.d.rev++;local();nums()};
+$('preg').oninput=e=>{
+ if(!activa())return;const p=actual(),t=e.target,v=S.d.r[p.num];
+ if(p.tipo==='ALTERNATIVAS')pon(+t.value);
+ else if(p.tipo==='ERROR'){const o={...(v||{p:null,t:''})};if(t.name==='er')o.p=+t.value;else o.t=t.value;pon(o)}
+ else if(t.dataset.i!=null){const a=Array.from({length:campos(p).length},(_,k)=>(v||[])[k]??'');a[+t.dataset.i]=t.value;pon(a);if(p.tipo==='PLANO')$('pl').outerHTML=plano(p,a)}
+ else pon(t.value);
+};
+$('preg').onclick=e=>{
+ if(!activa())return;const p=actual(),b=e.target.closest('button'),pl=e.target.closest('#pl'),v=S.d.r[p.num];
+ if(pl){const[x0,x1,y0,y1]=p.opciones[0].split(';').map(Number),c=pl.getBoundingClientRect(),k=pl.dataset.w/c.width,x=Math.round(((e.clientX-c.left)*k-30)/26)+x0,y=y1-Math.round(((e.clientY-c.top)*k-16)/26);if(x<x0||x>x1||y<y0||y>y1)return;pon([String(x),String(y)]);pinta()}
+ if(!b)return;
+ if(b.dataset.b){const n=+b.dataset.b,a=v||[];pon(a.includes(n)?a.filter(x=>x!==n):[...a,n]);pinta()}
+ if(b.dataset.m){const a=[...(v||p.opciones.map((_,i)=>i))],i=+b.dataset.m,k=i+ +b.dataset.d;[a[i],a[k]]=[a[k],a[i]];pon(a);pinta()}
+};
+function ir(n){S.d.n=n;S.d.rev++;local();pinta();scrollTo(0,0)}
+$('nums').onclick=e=>{const b=e.target.closest('button');if(b)ir(+b.dataset.i+1)};
+$('ant').onclick=()=>ir(S.d.n-1);$('sig').onclick=()=>ir(S.d.n+1);
+$('fin').onclick=()=>{const f=S.p.preguntas.filter(p=>!hecha(p)).length;$('dlgt').textContent=f?`Te ${f===1?'falta 1 pregunta':'faltan '+f+' preguntas'} por completar. Después de entregar no podrás volver.`:'Respondiste todas las preguntas. Después de entregar no podrás volver.';$('dlg').showModal()};
+$('no').onclick=()=>$('dlg').close();$('si').onclick=()=>{$('dlg').close();entregar(false)};
+
+// ───── Reloj, guardado y entrega ─────
+const PAUSA=8000,cada=20000+Math.random()*8000,latido=60000+Math.random()*20000;
+function tic(){
+ if(!activa())return;
+ // Al cerrar la tapa o suspenderse, el equipo se congela sin avisar a la página: se nota porque el reloj dio un salto.
+ if(!document.hidden&&!S.oculto&&!$('prueba').hidden&&Date.now()-S.vis>PAUSA){const d=S.vis;S.vis=Date.now();volvio(d,'Equipo cerrado, suspendido o bloqueado');guardar()}
+ const q=queda();
+ $('reloj').textContent=mm(q);$('cab').classList.toggle('poco',q<300);
+ if(!document.hidden){const n=actual().num;S.d.t[n]=(S.d.t[n]||0)+1;S.vis=Date.now();if(S.d.t[n]%5===0)local()}
+ $('guarda').textContent=sinRed?'Sin internet: guardado aquí':S.d.rev>S.guardada?'Guardando…':'Guardado';
+ if(q<=0)return entregar(true);
+ const pasado=Date.now()-ultimo;if(!enviando&&pasado>(S.d.rev>S.guardada?cada:latido))guardar();
+}
+async function guardar(){
+ if(!activa()||enviando)return;enviando=true;ultimo=Date.now();const rev=S.d.rev,id=S.p.id;
+ const r=await pedir({accion:'guardar',id,datos:S.d},1);enviando=false;ultimo=Date.now();
+ if(!activa()||S.p.id!==id)return;
+ if(r.terminado)return cierre(r);
+ if(r.ok){S.guardada=Math.max(S.guardada,rev);S.dif=r.ahora-Date.now();S.p.termina=r.termina;local()}
+ else if(r.codigo==='PERDIDA')aviso(r.mensaje);
+}
+async function entregar(porTiempo){
+ if(S.fase!=='entrega'){anota(porTiempo?'Se terminó el tiempo.':'Entregó la prueba.');S.fase='entrega';S.porTiempo=porTiempo;local()}
+ if($('dlg').open)$('dlg').close();
+ $('fT').textContent='Enviando tu prueba…';$('fC').innerHTML='<p>No cierres esta página. Tus respuestas están guardadas en este equipo.</p><p class="sub" id="fE" role="status"></p>';ver('final');
+ // Al terminar el tiempo de todo un curso, cada equipo espera un poco distinto para no saturar el servidor.
+ if(porTiempo)await ESP(Math.random()*6000);
+ const r=await pedir({accion:'entregar',id:S.p.id,datos:S.d,porTiempo:S.porTiempo},1000,()=>{const x=$('fE');if(x)x.textContent='Sin conexión. Se enviará sola cuando vuelva internet.'});
+ if(r.ok)cierre(r);else{$('fT').textContent='Avisa a tu profesor';$('fC').innerHTML=`<p>${esc(r.mensaje)}</p>`}
+}
+function cierre(r){
+ S=null;local();document.title='Prueba entregada';$('fT').textContent=r.estado==='Entregada'?'Prueba entregada':'Se terminó el tiempo';
+ const x=r.resultado;
+ $('fC').innerHTML=`<p>${esc(r.nombre)}, tus respuestas llegaron bien. Respondiste ${r.respondidas} de ${r.cantidad} preguntas.</p>${x?`<p class="gran">${String(x.puntos).replace('.',',')} de ${String(x.maximo).replace('.',',')} puntos</p>${x.escritas?'<p>Falta que tu profesor corrija las respuestas escritas.</p>':''}`:''}<p class="sub">Comprobante: ${esc(r.comprobante)}</p><p>Ya puedes cerrar esta página.</p>`;
+ ver('final');
+}
+
+// ───── Control: salidas, copiar y pegar ─────
+function volvio(desde,t){
+ const s=(Math.min(Date.now(),S.p.termina-S.dif)-desde)/1000;if(s<1.5)return;
+ // Un equipo suspendido puede despertar por segundos: esas salidas seguidas cuentan como una sola, con el tiempo completo.
+ const u=S.ultima,junta=u&&desde-u.hasta<5000,ini=junta?Math.min(u.desde,desde):desde,total=junta?(desde-ini)/1000+s:s;
+ if(junta){S.d.fuera+=Math.round(total)-u.seg;S.d.log[u.i]=[u.t,`${t} durante ${dur(total)}.`]}
+ else{S.d.sal++;S.d.fuera+=Math.round(s);S.d.log.push([Math.max(0,Math.round((desde+S.dif-S.ini)/1000)),`${t} durante ${dur(s)}.`])}
+ const i=junta?u.i:S.d.log.length-1;S.ultima={desde:ini,hasta:desde+s*1000,seg:Math.round(total),i,t:S.d.log[i][0]};S.d.rev++;local();
+ aviso(`Saliste de la prueba durante ${dur(total)}. Quedó registrado; puedes continuar.`);
+}
+document.addEventListener('visibilitychange',()=>{
+ if(!activa()||$('prueba').hidden)return;
+ if(document.hidden){if(!S.oculto)S.oculto=Date.now()-S.vis>3000?S.vis:Date.now();local()}else if(S.oculto){const d=S.oculto;S.oculto=0;S.vis=Date.now();volvio(d,'Salió de la página');tic();if(activa())guardar()}
+});
+const enTxt=e=>e.target&&/^(TEXTAREA|INPUT)$/.test(e.target.tagName),en=()=>activa()&&!$('prueba').hidden;
+for(const t of['paste','drop'])document.addEventListener(t,e=>{if(!en()||!enTxt(e))return;e.preventDefault();S.d.peg++;anota('Intentó pegar texto.');local();aviso('No se puede pegar texto. El intento quedó registrado.')});
+for(const t of['copy','cut'])document.addEventListener(t,e=>{if(!en()||enTxt(e))return;e.preventDefault();S.d.cop++;anota('Intentó copiar una pregunta.');local();aviso('No se puede copiar la prueba. El intento quedó registrado.')});
+for(const t of['contextmenu','dragstart'])document.addEventListener(t,e=>{if(en()&&!enTxt(e))e.preventDefault()});
+addEventListener('beforeunload',e=>{if(S&&(S.fase==='entrega'||en())){e.preventDefault();e.returnValue=''}});
+addEventListener('online',()=>{if(en())guardar()});
+
+// ───── Arranque ─────
+try{S=JSON.parse(localStorage.getItem(CL))}catch(e){}
+if(S&&S.fase==='entrega')entregar(S.porTiempo);
+else if(S){if(queda()<=0)entregar(true);else{$('sigueT').textContent=`${S.p.nombre}, ${S.p.curso}. Te quedan ${mm(queda())}.`;$('sigue').hidden=false;$('f').hidden=true}}
+setInterval(tic,1000);
+}
+</script>
+</body>
+</html>
